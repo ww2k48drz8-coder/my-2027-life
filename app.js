@@ -55,6 +55,7 @@ function home(){
   main.replaceChildren(
     el('h1',{textContent:name?'Welcome, '+name:'Welcome'}),
     el('p',{textContent:new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),
+    el('button',{textContent:'Go to folders',onclick:()=>$('.tiles').scrollIntoView()}),
     ...dayFields(k),
     el('h2',{textContent:'Next 7 days'}),...(upcoming(7).length?upcoming(7):[el('p',{textContent:'Nothing coming up yet.'})]),
     el('a',{href:'#calendar',textContent:'Open calendar and habits'}),
