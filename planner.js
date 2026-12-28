@@ -15,7 +15,8 @@ function dayFields(k){return [
   ...['Responsibility','Body','Mind','Enjoyable','Soul','Environment'].map(c=>{
     const box=el('input',{type:'checkbox',checked:!!data[k]?.['done'+c]});
     box.onchange=()=>save(k,{...data[k],['done'+c]:box.checked});
-    return el('div',{},field(k,c,c),el('label',{},box,' Done'))})]}
+    return el('div',{},field(k,c,c),el('label',{},box,' Done'))}),
+  el('h2',{textContent:'Journal'}),field(k,'journal','Write about your day',true)]}
 
 function input(type,value,label,onchange){const i=el('input',{type,value,ariaLabel:label,placeholder:label});if(onchange)i.onchange=()=>onchange(i.value);return i}
 function select(options,value,label,onchange){const s=el('select',{ariaLabel:label},...options.map(o=>el('option',{textContent:o})));s.value=value;if(onchange)s.onchange=()=>onchange(s.value);return s}
