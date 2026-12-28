@@ -68,6 +68,7 @@ function home(){
     el('button',{textContent:'Export backup',onclick:exportData}),restoreControl(),
     el('button',{textContent:'Sign out',onclick:signOut}),
     el('button',{textContent:'Delete my account',onclick:deleteAccount}));
+  extras();
 }
 function render(){
   if(!user)return;

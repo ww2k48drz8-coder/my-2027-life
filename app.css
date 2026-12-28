@@ -24,3 +24,6 @@ select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--li
 .week button,.month button{padding:4px 0;margin:0}.faded{opacity:.45}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:disabled{opacity:.35}
 progress{width:100%;accent-color:var(--line)}img{max-width:100%;display:block;border-radius:12px}summary{min-height:44px;cursor:pointer;font-weight:700}
+body{background-image:radial-gradient(circle at 100% 0,var(--rose),transparent 260px);background-repeat:no-repeat}
+h1::after,h2::after{content:" ✿";font-size:.6em;color:var(--line)}
+.tiles span{display:block;font-size:1.4rem}
