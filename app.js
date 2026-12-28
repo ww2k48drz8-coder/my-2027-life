@@ -50,26 +50,6 @@ function field(key,name,label,area){
 }
 function today(){const d=new Date();return 'day:'+[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')}
 
-function home(){
-  const k=today(),name=data.profile?.name;
-  main.replaceChildren(
-    el('h1',{textContent:name?'Welcome, '+name:'Welcome'}),
-    el('p',{textContent:new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),
-    el('button',{textContent:'Go to folders',onclick:()=>$('.tiles').scrollIntoView()}),
-    ...dayFields(k),
-    el('h2',{textContent:'Next 7 days'}),...(upcoming(7).length?upcoming(7):[el('p',{textContent:'Nothing coming up yet.'})]),
-    el('a',{href:'#calendar',textContent:'Open calendar and habits'}),
-    el('h2',{textContent:'Current goals'}),...(goalSummary().length?goalSummary():[el('p',{textContent:'No current goals yet.'})]),
-    el('h2',{textContent:'Savings'}),...(savingsSummary().length?savingsSummary():[el('p',{textContent:'No savings goals yet.'})]),
-    el('h2',{textContent:'Study deadlines'}),...(deadlines().length?deadlines():[el('p',{textContent:'Nothing due in the next 30 days.'})]),
-    el('h2',{textContent:'Brain dump'}),field('notes','text','Quick notes',true),
-    el('nav',{className:'tiles'},...FOLDERS.map(([id,t,d])=>el('a',{href:'#'+id},el('b',{textContent:t}),el('small',{textContent:d})))),
-    el('h2',{textContent:'Your account'}),field('profile','name','Name for your welcome'),
-    el('button',{textContent:'Export backup',onclick:exportData}),restoreControl(),
-    el('button',{textContent:'Sign out',onclick:signOut}),
-    el('button',{textContent:'Delete my account',onclick:deleteAccount}));
-  extras();
-}
 function render(){
   if(!user)return;
   const f=FOLDERS.find(x=>'#'+x[0]===location.hash);

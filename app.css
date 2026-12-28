@@ -27,3 +27,11 @@ progress{width:100%;accent-color:var(--line)}img{max-width:100%;display:block;bo
 body{background-image:radial-gradient(circle at 100% 0,var(--rose),transparent 260px);background-repeat:no-repeat}
 h1::after,h2::after{content:" ✿";font-size:.6em;color:var(--line)}
 .tiles span{display:block;font-size:1.4rem}
+h1{font-size:2rem;margin:8px 0}
+.today{display:block;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:700}
+.tiles{gap:22px 8px;margin-top:24px}.tiles a{min-height:0;padding:8px 10px;display:flex;gap:6px;align-items:center}
+.tiles span{font-size:1.1rem}.tiles b{font-size:1rem}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.dash .card{margin:0;max-height:220px;overflow:auto;font-size:.85rem;overflow-wrap:anywhere}
+.dash h3{margin:0 0 6px;font-size:1rem}.dash h3 a{color:var(--ink);text-decoration:none}.dash p,.dash label{margin:4px 0}
+@media(min-width:700px){.dash{grid-template-columns:repeat(3,minmax(0,1fr))}}

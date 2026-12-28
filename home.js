@@ -20,20 +20,32 @@ function weather(){
   box.append(out,change,el('a',{href:'https://open-meteo.com/',textContent:'Weather data by Open-Meteo',target:'_blank',rel:'noopener'}));
   return box;
 }
-function extras(){
-  const now=iso(new Date()),heading=t=>[...main.querySelectorAll('h2')].find(h=>h.textContent===t);
-  main.children[1].after(weather());
-  const habitList=data.habits?.list||[];
-  heading('Next 7 days').before(el('h2',{textContent:'Today’s habits'}),
-    ...(habitList.length?habitList.map(h=>{const box=el('input',{type:'checkbox',checked:!!data['habit:'+now]?.[h.id]});
-      box.onchange=()=>save('habit:'+now,{...data['habit:'+now],[h.id]:box.checked});return el('label',{},box,' '+h.name)})
-    :[el('a',{href:'#calendar',textContent:'Add habits in your calendar folder'})]));
+const back=()=>el('a',{href:'#home',textContent:'Back to home'});
+const card=(title,items,empty,href)=>el('section',{className:'card'},el('h3',{},href?el('a',{href,textContent:title+' ›'}):title),...(items.length?items:[el('small',{textContent:empty})]));
+const fold=(title,...x)=>el('details',{className:'card'},el('summary',{textContent:title}),...x);
+function home(){
+  const now=iso(new Date()),name=data.profile?.name;
+  if(location.hash==='#today'){main.replaceChildren(back(),el('h1',{textContent:'Today'}),...dayFields(today()));return scrollTo(0,0)}
+  if(location.hash==='#settings'){main.replaceChildren(back(),el('h1',{textContent:'Settings'}),field('profile','name','Name for your welcome'),
+    el('button',{textContent:'Export backup',onclick:exportData}),restoreControl(),
+    el('button',{textContent:'Sign out',onclick:signOut}),el('button',{textContent:'Delete my account',onclick:deleteAccount}));return scrollTo(0,0)}
+  const habits=(data.habits?.list||[]).map(h=>{const box=el('input',{type:'checkbox',checked:!!data['habit:'+now]?.[h.id]});
+    box.onchange=()=>save('habit:'+now,{...data['habit:'+now],[h.id]:box.checked});return el('label',{},box,' '+h.name)});
   const k='journal:prompt-'+now,q=PROMPTS[new Date().getDay()],note=el('textarea',{value:data[k]?.text||''});
   note.oninput=()=>save(k,{name:q,date:now,tags:'daily prompt',text:note.value});
-  heading('Brain dump').before(el('h2',{textContent:'Journal prompt'}),el('label',{},q,note));
-  const tiles=main.querySelector('.tiles'),recent=getRecent();
-  [...tiles.children].forEach((a,i)=>a.prepend(el('span',{textContent:ICONS[i],ariaHidden:'true'})));
-  if(recent.length)tiles.before(el('h2',{textContent:'Recently opened'}),...recent.map(id=>el('p',{},el('a',{href:'#'+id,textContent:FOLDERS.find(f=>f[0]===id)[1]}))));
+  const recent=getRecent().map(id=>el('p',{},el('a',{href:'#'+id,textContent:FOLDERS.find(f=>f[0]===id)[1]})));
+  main.replaceChildren(
+    el('h1',{textContent:name?'Welcome, '+name:'Welcome'}),
+    el('p',{textContent:new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),
+    weather(),
+    el('a',{href:'#today',className:'today',textContent:'Today: intention and priorities ›'}),
+    el('nav',{className:'tiles'},...FOLDERS.map(([id,t],i)=>el('a',{href:'#'+id},el('span',{textContent:ICONS[i],ariaHidden:'true'}),el('b',{textContent:t})))),
+    el('div',{className:'dash'},
+      card('Habits',habits,'No habits yet','#calendar'),card('Next 7 days',upcoming(7),'Nothing coming up','#calendar'),
+      card('Goals',goalSummary(),'No current goals','#goals'),card('Savings',savingsSummary(),'No savings goals','#finances'),
+      card('Deadlines',deadlines(),'Nothing due soon','#education'),card('Recent',recent,'No folders opened yet')),
+    fold('Journal prompt',el('label',{},q,note)),fold('Brain dump',field('notes','text','Quick notes',true)),
+    el('p',{},el('a',{href:'#settings',textContent:'⚙ Settings and backup'})));
 }
 let shownDate=new Date().toDateString();
 async function newDay(){
