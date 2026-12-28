@@ -21,7 +21,7 @@ function save(key,value){data[key]=pending[key]=value;keepDraft();status('Saving
 let busy=null;
 function flush(){return busy||=(async()=>{
   for(const [key,value] of Object.entries(pending)){
-    const {error}=await db.from('records').upsert({user_id:user.id,key,data:value,updated_at:new Date().toISOString()});
+    const {error}=await (value===null?db.from('records').delete().eq('key',key):db.from('records').upsert({user_id:user.id,key,data:value,updated_at:new Date().toISOString()}));
     if(error){status('Not saved, will retry');clearTimeout(timer);timer=setTimeout(flush,10000);return}
     if(pending[key]===value)delete pending[key];
     keepDraft();
@@ -55,12 +55,9 @@ function home(){
   main.replaceChildren(
     el('h1',{textContent:name?'Welcome, '+name:'Welcome'}),
     el('p',{textContent:new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),
-    ...['Today’s energy','Intention','Joy','Affirmation'].map((l,i)=>field(k,['energy','intention','joy','affirmation'][i],l)),
-    el('h2',{textContent:'Priorities'}),
-    ...['Responsibility','Body','Mind','Enjoyable','Soul','Environment'].map(c=>{
-      const box=el('input',{type:'checkbox',checked:!!data[k]?.['done'+c]});
-      box.onchange=()=>save(k,{...data[k],['done'+c]:box.checked});
-      const f=field(k,c,c);const done=el('label',{},box,' Done');return el('div',{},f,done)}),
+    ...dayFields(k),
+    el('h2',{textContent:'Next 7 days'}),...(upcoming(7).length?upcoming(7):[el('p',{textContent:'Nothing coming up yet.'})]),
+    el('a',{href:'#calendar',textContent:'Open calendar and habits'}),
     el('h2',{textContent:'Brain dump'}),field('notes','text','Quick notes',true),
     el('nav',{className:'tiles'},...FOLDERS.map(([id,t,d])=>el('a',{href:'#'+id},el('b',{textContent:t}),el('small',{textContent:d})))),
     el('h2',{textContent:'Your account'}),field('profile','name','Name for your welcome'),
@@ -72,6 +69,7 @@ function render(){
   if(!user)return;
   const f=FOLDERS.find(x=>'#'+x[0]===location.hash);
   if(!f)return home();
+  if(f[0]==='calendar'){calendar();return scrollTo(0,0)}
   main.replaceChildren(el('a',{href:'#home',textContent:'Back to home'}),el('h1',{textContent:f[1]}),
     el('p',{textContent:'The full tools for this folder arrive in a later stage. Anything you write here is saved.'}),
     field('folder:'+f[0],'text','Folder notes',true));
@@ -82,7 +80,7 @@ addEventListener('hashchange',render);
 async function exportData(){
   await flush();
   try{const rows=await fetchAll();
-    const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'life-os',version:1,records:{...Object.fromEntries(rows.map(r=>[r.key,r.data])),...pending}},null,2)],{type:'application/json'})),download:'life-os-backup-'+today().slice(4)+'.json'});
+    const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'life-os',version:1,records:Object.fromEntries(Object.entries({...Object.fromEntries(rows.map(r=>[r.key,r.data])),...pending}).filter(e=>e[1]))},null,2)],{type:'application/json'})),download:'life-os-backup-'+today().slice(4)+'.json'});
     a.click();
   }catch{alert('Export failed. Check your connection and try again.')}
 }
@@ -92,7 +90,7 @@ function restoreControl(){
     try{const b=JSON.parse(await input.files[0].text());
       if(b.app!=='life-os'||!b.records)throw 0;
       if(!confirm('Restore this backup? Matching entries will be replaced.'))return;
-      for(const [k,v] of Object.entries(b.records))save(k,v);
+      for(const [k,v] of Object.entries(b.records))if(v)save(k,v);
       await flush();render();
     }catch{alert('That is not a valid Life OS backup.')}
   };

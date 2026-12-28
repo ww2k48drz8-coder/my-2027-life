@@ -1,0 +1,25 @@
+:root{--bg:#FFF9F5;--card:#F7EDE7;--ink:#4A3540;--line:#D9B9BE;--rose:#EBCBD4;color-scheme:light}
+:root[data-theme=dark]{--bg:#2A2025;--card:#382A31;--ink:#F7EDE7;--line:#8E6A74;--rose:#62404D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",sans-serif;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:900px;margin:auto;padding:8px 0}
+header a,h1,h2{font-family:"Cormorant Garamond",serif;color:var(--ink);text-decoration:none}
+header a{font-size:1.3rem}#status{font-size:.8rem}
+main{max-width:900px;margin:auto}h1{font-size:2.4rem;margin:16px 0}h2{margin:32px 0 8px}
+label{display:block;margin:12px 0;font-weight:700}
+input,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:10px 14px}
+input,textarea{display:block;width:100%;background:var(--bg);font-weight:400;font-size:16px}
+textarea{min-height:120px}
+button{background:var(--rose);cursor:pointer;margin:4px 4px 4px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;margin-top:28px}
+.tiles a{position:relative;background:var(--rose);color:var(--ink);text-decoration:none;border-radius:0 16px 16px 16px;padding:16px;min-height:110px}
+.tiles a::before{content:"";position:absolute;left:0;bottom:100%;width:45%;height:14px;background:var(--rose);border-radius:12px 12px 0 0}
+.tiles b{display:block;font:600 1.25rem/1.15 "Cormorant Garamond",serif}.tiles small{display:block;margin-top:6px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+input[type=checkbox]{display:inline;width:22px;height:22px;min-height:0;vertical-align:middle;padding:0}
+select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px}
+.row{display:grid;gap:6px;margin:12px 0;min-width:0}.card{background:var(--card);border-radius:16px;padding:12px;margin:12px 0}
+.week,.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.week button,.month button{padding:4px 0;margin:0}.faded{opacity:.45}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:disabled{opacity:.35}
