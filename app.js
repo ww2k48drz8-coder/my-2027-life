@@ -59,6 +59,8 @@ function home(){
     el('h2',{textContent:'Next 7 days'}),...(upcoming(7).length?upcoming(7):[el('p',{textContent:'Nothing coming up yet.'})]),
     el('a',{href:'#calendar',textContent:'Open calendar and habits'}),
     el('h2',{textContent:'Current goals'}),...(goalSummary().length?goalSummary():[el('p',{textContent:'No current goals yet.'})]),
+    el('h2',{textContent:'Savings'}),...(savingsSummary().length?savingsSummary():[el('p',{textContent:'No savings goals yet.'})]),
+    el('h2',{textContent:'Study deadlines'}),...(deadlines().length?deadlines():[el('p',{textContent:'Nothing due in the next 30 days.'})]),
     el('h2',{textContent:'Brain dump'}),field('notes','text','Quick notes',true),
     el('nav',{className:'tiles'},...FOLDERS.map(([id,t,d])=>el('a',{href:'#'+id},el('b',{textContent:t}),el('small',{textContent:d})))),
     el('h2',{textContent:'Your account'}),field('profile','name','Name for your welcome'),
@@ -70,6 +72,7 @@ function render(){
   if(!user)return;
   const f=FOLDERS.find(x=>'#'+x[0]===location.hash);
   if(!f)return home();
+  if(PAGES[f[0]]){page(f[0]);return scrollTo(0,0)}
   if(f[0]==='goals'){goals();return}
   if(f[0]==='calendar'){calendar();return scrollTo(0,0)}
   main.replaceChildren(el('a',{href:'#home',textContent:'Back to home'}),el('h1',{textContent:f[1]}),
