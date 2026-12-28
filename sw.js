@@ -1,4 +1,4 @@
-const C='life-v2',F=['./','index.html','app.css','app.js','planner.js','config.js','manifest.webmanifest'];
+const C='life-v3',F=['./','index.html','app.css','app.js','planner.js','goals.js','config.js','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
 // Network first; caches only the app's own files, never your entries.
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.search)return;

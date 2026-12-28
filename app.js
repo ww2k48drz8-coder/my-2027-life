@@ -58,6 +58,7 @@ function home(){
     ...dayFields(k),
     el('h2',{textContent:'Next 7 days'}),...(upcoming(7).length?upcoming(7):[el('p',{textContent:'Nothing coming up yet.'})]),
     el('a',{href:'#calendar',textContent:'Open calendar and habits'}),
+    el('h2',{textContent:'Current goals'}),...(goalSummary().length?goalSummary():[el('p',{textContent:'No current goals yet.'})]),
     el('h2',{textContent:'Brain dump'}),field('notes','text','Quick notes',true),
     el('nav',{className:'tiles'},...FOLDERS.map(([id,t,d])=>el('a',{href:'#'+id},el('b',{textContent:t}),el('small',{textContent:d})))),
     el('h2',{textContent:'Your account'}),field('profile','name','Name for your welcome'),
@@ -69,6 +70,7 @@ function render(){
   if(!user)return;
   const f=FOLDERS.find(x=>'#'+x[0]===location.hash);
   if(!f)return home();
+  if(f[0]==='goals'){goals();return}
   if(f[0]==='calendar'){calendar();return scrollTo(0,0)}
   main.replaceChildren(el('a',{href:'#home',textContent:'Back to home'}),el('h1',{textContent:f[1]}),
     el('p',{textContent:'The full tools for this folder arrive in a later stage. Anything you write here is saved.'}),
@@ -104,6 +106,9 @@ async function signOut(){
 async function deleteAccount(){
   if(prompt('This permanently deletes your account and entries. Export first. Type DELETE to continue.')!=='DELETE')return;
   clearTimeout(timer);
+  const bucket=db.storage.from('uploads');
+  for(;;){const {data:f,error:e}=await bucket.list(user.id);if(e)return alert('Could not delete your pictures.');if(!f.length)break;
+    const r=await bucket.remove(f.map(x=>user.id+'/'+x.name));if(r.error||!r.data.length)return alert('Could not delete your pictures.')}
   const {error}=await db.rpc('delete_my_account');
   if(error)return alert('Could not delete the account.');
   localStorage.removeItem(draftKey());pending={};await db.auth.signOut({scope:'local'});
