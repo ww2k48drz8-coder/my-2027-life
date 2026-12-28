@@ -25,7 +25,7 @@ const card=(title,items,empty,href)=>el('section',{className:'card'},el('h3',{},
 const fold=(title,...x)=>el('details',{className:'card'},el('summary',{textContent:title}),...x);
 function home(){
   const now=iso(new Date()),name=data.profile?.name;
-  if(location.hash==='#today'){main.replaceChildren(back(),el('h1',{textContent:'Today'}),...dayFields(today()));return scrollTo(0,0)}
+  if(location.hash==='#today'){main.replaceChildren(back(),el('h1',{textContent:'Daily Alignment'}),...dayFields(today()));return scrollTo(0,0)}
   if(location.hash==='#settings'){main.replaceChildren(back(),el('h1',{textContent:'Settings'}),field('profile','name','Name for your welcome'),
     el('button',{textContent:'Export backup',onclick:exportData}),restoreControl(),
     el('button',{textContent:'Sign out',onclick:signOut}),el('button',{textContent:'Delete my account',onclick:deleteAccount}));return scrollTo(0,0)}
@@ -38,7 +38,7 @@ function home(){
     el('h1',{textContent:name?'Welcome, '+name:'Welcome'}),
     el('p',{textContent:new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),
     weather(),
-    el('a',{href:'#today',className:'today',textContent:'Today: intention and priorities ›'}),
+    el('a',{href:'#today',className:'today',textContent:'Daily Alignment ›'}),
     el('nav',{className:'tiles'},...FOLDERS.map(([id,t],i)=>el('a',{href:'#'+id},el('span',{textContent:ICONS[i],ariaHidden:'true'}),el('b',{textContent:t})))),
     el('div',{className:'dash'},
       card('Habits',habits,'No habits yet','#calendar'),card('Next 7 days',upcoming(7),'Nothing coming up','#calendar'),

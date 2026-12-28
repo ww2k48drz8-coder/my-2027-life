@@ -13,9 +13,10 @@ function dayFields(k){return [
   ...['Today’s energy','Intention','Joy','Affirmation'].map((l,i)=>field(k,['energy','intention','joy','affirmation'][i],l)),
   el('h2',{textContent:'Priorities'}),
   ...['Responsibility','Body','Mind','Enjoyable','Soul','Environment'].map(c=>{
-    const box=el('input',{type:'checkbox',checked:!!data[k]?.['done'+c]});
-    box.onchange=()=>save(k,{...data[k],['done'+c]:box.checked});
-    return el('div',{},field(k,c,c),el('label',{},box,' Done'))}),
+    const box=el('input',{type:'checkbox',checked:!!data[k]?.['done'+c],ariaLabel:c+' done'});
+    const row=el('div',{className:box.checked?'prio done':'prio'},field(k,c,c),el('label',{className:'tick'},box));
+    box.onchange=()=>{row.classList.toggle('done',box.checked);save(k,{...data[k],['done'+c]:box.checked})};
+    return row}),
   el('h2',{textContent:'Journal'}),field(k,'journal','Write about your day',true)]}
 
 function input(type,value,label,onchange){const i=el('input',{type,value,ariaLabel:label,placeholder:label});if(onchange)i.onchange=()=>onchange(i.value);return i}

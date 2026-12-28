@@ -17,7 +17,7 @@ button{background:var(--rose);cursor:pointer;margin:4px 4px 4px 0}
 .tiles a::before{content:"";position:absolute;left:0;bottom:100%;width:45%;height:14px;background:var(--rose);border-radius:12px 12px 0 0}
 .tiles b{display:block;font:600 1.25rem/1.15 "Cormorant Garamond",serif}.tiles small{display:block;margin-top:6px}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
-input[type=checkbox]{display:inline;width:22px;height:22px;min-height:0;vertical-align:middle;padding:0}
+input[type=checkbox]{display:inline;accent-color:var(--line);width:22px;height:22px;min-height:0;vertical-align:middle;padding:0}
 select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px}
 .row{display:grid;gap:6px;margin:12px 0;min-width:0}.card{background:var(--card);border-radius:16px;padding:12px;margin:12px 0}
 .week,.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
@@ -35,3 +35,7 @@ h1{font-size:2rem;margin:8px 0}
 .dash .card{margin:0;max-height:220px;overflow:auto;font-size:.85rem;overflow-wrap:anywhere}
 .dash h3{margin:0 0 6px;font-size:1rem}.dash h3 a{color:var(--ink);text-decoration:none}.dash p,.dash label{margin:4px 0}
 @media(min-width:700px){.dash{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prio{display:flex;gap:8px;align-items:flex-end}.prio>label:first-child{flex:1;margin:6px 0}
+.tick{display:flex;align-items:center;justify-content:center;width:44px;height:46px;margin:6px 0}
+.tick input[type=checkbox]{width:28px;height:28px}
+.prio.done input[type=text],.prio.done label:first-child input{text-decoration:line-through;opacity:.6}
