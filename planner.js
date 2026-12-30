@@ -10,7 +10,7 @@ const eventsOn=s=>list('event:').filter(([,e])=>e.type==='Birthday'?e.date.slice
 const upcoming=n=>Array.from({length:n},(_,i)=>plus(iso(new Date()),i)).flatMap(s=>eventsOn(s).map(([,e])=>el('p',{textContent:nice(s)+': '+e.title+' ('+e.type+')'})));
 
 function dayFields(k){return [
-  ...['Today’s energy','Intention','Joy','Affirmation'].map((l,i)=>field(k,['energy','intention','joy','affirmation'][i],l)),
+  ...['Today’s energy','Intention','Joy','Affirmation','Verse of the day'].map((l,i)=>field(k,['energy','intention','joy','affirmation','verse'][i],l)),
   el('h2',{textContent:'Priorities'}),
   ...['Responsibility','Body','Mind','Enjoyable','Soul','Environment'].map(c=>{
     const box=el('input',{type:'checkbox',checked:!!data[k]?.['done'+c],ariaLabel:c+' done'});
