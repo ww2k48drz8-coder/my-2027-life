@@ -23,7 +23,10 @@ function routines(){
       input('text',r.name,'Routine name',v=>v&&put({name:v})),
       ...r.steps.map(s=>{const box=el('input',{type:'checkbox',checked:s.done===now,ariaLabel:'Done today'});
         box.onchange=()=>put({steps:r.steps.map(x=>x.id===s.id?{...x,done:box.checked?now:''}:x)});
-        return el('div',{className:'row'},box,input('text',s.t,'Step',v=>v&&put({steps:r.steps.map(x=>x.id===s.id?{...x,t:v}:x)})),
+                return el('div',{},
+          el('div',{className:'prio'+(box.checked?' done':'')},
+            el('label',{},input('text',s.t,'Step',v=>v&&put({steps:r.steps.map(x=>x.id===s.id?{...x,t:v}:x)}))),
+            el('label',{className:'tick'},box)),
           btn('Remove step',()=>put({steps:r.steps.filter(x=>x.id!==s.id)})))}),
       step,btn('Add step',()=>step.value.trim()&&put({steps:[...r.steps,{id:crypto.randomUUID(),t:step.value.trim()}]})),
       btn('Delete routine',()=>{if(confirm('Delete this routine?')){save(k,null);redraw()}}));
