@@ -1,5 +1,5 @@
 const PROMPTS=['What made you smile today?','What are you grateful for?','What felt hard, and what helped?','What did you learn?','Where did you show kindness?','What would make tomorrow gentle?','What are you proud of?'];
-const ICONS=['✿','📅','🎯','🐷','💼','📚','🕊️','✨'];
+const ICONS=['👸🏽','🎀','🍯','🧸','🌸','⭐️','🦢','🧘🏽‍♀️'];
 const recentKey=()=>'recent:'+user.id;
 const getRecent=()=>{try{return JSON.parse(localStorage[recentKey()]||'[]')}catch{return []}};
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(user&&FOLDERS.some(f=>f[0]===id))try{localStorage[recentKey()]=JSON.stringify([id,...getRecent().filter(x=>x!==id)].slice(0,3))}catch{}});
